@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seedify - Farm Tool Rentals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #388E3C;
+            --accent-color: #8BC34A;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin: 0 0.75rem;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            height: 40px;
+        }
+
+        nav ul li a.btn {
+            padding: 0.5rem 1.2rem;
+            height: auto;
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -300px;
+                width: 300px;
+                height: 100vh;
+                background-color: var(--primary-color);
+                padding: 2rem;
+                transition: right 0.3s;
+                z-index: 200;
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 1rem 0;
+            }
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-color);
+            color: var(--white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1592982537447-7440770cbfc9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+        }
+        
+        .filter-group label {
+            margin-right: 0.5rem;
+        }
+        
+        .filter-group select {
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--white);
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-box input {
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px 0 0 4px;
+            width: 250px;
+        }
+        
+        .search-box button {
+            padding: 0.5rem 1rem;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        .tools {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .tool-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tool-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .tool-image img {
+            width: 100%;
+            height: 120%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .tool-card:hover .tool-image img {
+            transform: scale(1.05);
+        }
+        
+        .tool-info {
+            padding: 1.5rem;
+        }
+        
+        .tool-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+        
+        .tool-description {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .tool-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .tool-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .tool-unit {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .tool-availability {
+            display: flex;
+            align-items: center;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+        
+        .tool-availability.unavailable {
+            color: #f44336;
+        }
+        
+        .tool-rating {
+            display: flex;
+            align-items: center;
+            color: #FFC107;
+            font-size: 0.9rem;
+        }
+        
+        .tool-rating span {
+            margin-left: 0.3rem;
+            color: #666;
+        }
+        
+        .tool-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .date-picker {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .date-picker label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .date-picker input {
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+        
+        .rent-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .rent-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .rent-btn.unavailable {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+        
+        .pagination button {
+            margin: 0 0.3rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            background-color: var(--white);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination button.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+        
+        .pagination button:hover:not(.active) {
+            background-color: var(--light-bg);
+        }
+        
+        .cart-container {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background-color: var(--white);
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .cart-container.active {
+            right: 0;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-items {
+            padding: 1rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-right: 1rem;
+        }
+        
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+        
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+        
+        .cart-item-dates {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        
+        .remove-item {
+            color: #f44336;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .cart-footer {
+            padding: 1rem;
+            background-color: var(--light-bg);
+            position: sticky;
+            bottom: 0;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+        
+        .checkout-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 999;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        .how-it-works {
+            background-color: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            margin: 3rem 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .step {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 8px;
+            background-color: var(--light-bg);
+            transition: transform 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .step-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .step-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+        
+        .step-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .faq {
+            margin: 3rem 0;
+        }
+        
+        .faq-item {
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 1rem;
+            background-color: var(--white);
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question:after {
+            content: '+';
+            font-size: 1.2rem;
+        }
+        
+        .faq-question.active:after {
+            content: '-';
+        }
+        
+        .faq-answer {
+            padding: 0 1rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background-color: var(--light-bg);
+        }
+        
+        .faq-answer.active {
+            padding: 1rem;
+            max-height: 500px;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .filters {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .cart-container {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+    <div class="container header-content">
+        <div class="logo">
+            <span class="logo-icon"></span> Seed<span>ify</span>
+        </div>
+        <div class="mobile-menu">☰</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#features">Rent Tool</a></li>
+                <li><a href="marketplace.html">Bazaar</a></li>
+                <li><a href="FarmAI.html">FarmAI</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="login.html" class="btn">Login</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" id="cart-icon">
+            <span>🛒</span>
+            <div class="cart-count">0</div>
+        </div>
+    </div>
+</header>
+    
+    <main>
+        <section class="hero">
+            <h1>Farm Tool Rentals</h1>
+            <p>Rent high-quality farming tools and equipment at affordable prices. Save money and get the job done efficiently with our wide range of agricultural tools.</p>
+            <a href="#tools" class="btn">Browse Tools</a>
+        </section>
+        
+      
+        
+        <section id="tools">
+            <h2 class="section-title">Available Tools</h2>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="category">Category:</label>
+                    <select id="category">
+                        <option value="all">All Categories</option>
+                        <option value="tractors">Tractors & Attachments</option>
+                        <option value="hand-tools">Hand Tools</option>
+                        <option value="irrigation">Irrigation Equipment</option>
+                        <option value="harvesting">Harvesting Equipment</option>
+                        <option value="power-tools">Power Tools</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sort">Sort By:</label>
+                    <select id="sort">
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Rating</option>
+                        <option value="popularity">Popularity</option>
+                    </select>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" placeholder="Search tools...">
+                    <button>Search</button>
+                </div>
+            </div>
+            
+            <div class="tools">
+                <!-- Tool 1 -->
+                <div class="tool-card">
+                    <div class="tool-image">
+                        <img src="https://sk0.blr1.cdn.digitaloceanspaces.com/sites/162331/posts/275729/minitractor1.jpeg" alt="Mini Tractor">
+                    </div>
+                    <div class="tool-info">
+                        <h3 class="tool-name">Mini Tractor</h3>
+                        <p class="tool-description">Experience powerful performance in a compact size. Our mini-tractor is engineered to handle a wide range of tasks.</p>
+                        <div class="tool-meta">
+                            <div class="tool-price">₹2,500<span class="tool-unit">/day</span></div>
+                            <div class="tool-availability">Available</div>
+                        </div>
+                        <div class="tool-rating">★★★★★ <span>(4.8)</span></div>
+                        <div class="tool-actions">
+                            <div class="date-picker">
+                                <label for="start-date-1">Start Date:</label>
+                                <input type="date" id="start-date-1" min="">
+                                <label for="end-date-1">End Date:</label>
+                                <input type="date" id="end-date-1" min="">
+                            </div>
+                            <button class="rent-btn" data-id="1">Rent Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tool 2 -->
+                <div class="tool-card">
+                    <div class="tool-image">
+                        <img src="https://i.pinimg.com/1200x/5a/41/70/5a4170b2b425f320e6cbe83271f231a3.jpg" alt="Power Tiller">
+                    </div>
+                    <div class="tool-info">
+                        <h3 class="tool-name">CHAINSAW</h3>
+                        <p class="tool-description">Tackle tough jobs with ease. Our powerful chainsaw is engineered for performance, providing fast and clean cuts every time. It's the ideal tool for felling trees, trimming branches, and clearing storm damage with confidence and control.</p>
+                        <div class="tool-meta">
+                            <div class="tool-price">₹800<span class="tool-unit">/day</span></div>
+                            <div class="tool-availability">Available</div>
+                        </div>
+                        <div class="tool-rating">★★★★☆ <span>(4.2)</span></div>
+                        <div class="tool-actions">
+                            <div class="date-picker">
+                                <label for="start-date-2">Start Date:</label>
+                                <input type="date" id="start-date-2" min="">
+                                <label for="end-date-2">End Date:</label>
+                                <input type="date" id="end-date-2" min="">
+                            </div>
+                            <button class="rent-btn" data-id="2">Rent Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tool 3 -->
+                <div class="tool-card">
+                    <div class="tool-image">
+                        <img src="https://i.pinimg.com/736x/f0/66/c7/f066c7c1ae326de47e5a02d9d3288b6e.jpg" alt="Cultivators ">
+                    </div>
+                    <div class="tool-info">
+                        <h3 class="tool-name">Cultivators </h3>
+                        <p class="tool-description">A cultivator is a significant agriculture machine in India, assisting in mixing soil around plants without hurting them. Cultivators play a ....</p>
+                        <div class="tool-meta">
+                            <div class="tool-price">₹600<span class="tool-unit">/day</span></div>
+                            <div class="tool-availability">Available</div>
+                        </div>
+                        <div class="tool-rating">★★★★☆ <span>(4.0)</span></div>
+                        <div class="tool-actions">
+                            <div class="date-picker">
+                                <label for="start-date-3">Start Date:</label>
+                                <input type="date" id="start-date-3" min="">
+                                <label for="end-date-3">End Date:</label>
+                                <input type="date" id="end-date-3" min="">
+                            </div>
+                            <button class="rent-btn" data-id="3">Rent Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tool 4 -->
+                <div class="tool-card">
+                    <div class="tool-image">
+                        <img src="https://i.pinimg.com/1200x/cf/5b/1e/cf5b1e7c5ed07d2abf61973df9ddd5e5.jpg" alt="Combine harvester">
+                    </div>
+                    <div class="tool-info">
+                        <h3 class="tool-name">Combine harvester</h3>
+                        <p class="tool-description">Combine harvester are very useful agricultural equipment that can be utilized in all types of farmlands whether small or large. It cuts and collects crops .</p>
+                        <div class="tool-meta">
+                            <div class="tool-price">₹350<span class="tool-unit">/day</span></div>
+                            <div class="tool-availability">Available</div>
+                        </div>
+                        <div class="tool-rating">★★★★☆ <span>(4.1)</span></div>
+                        <div class="tool-actions">
+                            <div class="date-picker">
+                                <label for="start-date-4">Start Date:</label>
+                                <input type="date" id="start-date-4" min="">
+                                <label for="end-date-4">End Date:</label>
+                                <input type="date" id="end-date-4" min="">
+                            </div>
+                            <button class="rent-btn" data-id="4">Rent Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tool 5 -->
+                <div class="tool-card">
+                    <div class="tool-image">
+                        <img src="https://ksagrotech.org/wp-content/uploads/2021/09/happy_seeder.jpg" alt="seeder">
+                    </div>
+                    <div class="tool-info">
+                        <h3 class="tool-name">seeder </h3>
+                        <p class="tool-description">Revolutionize your planting process and maximize your yields with our advanced seeder machines.</p>
+                        <div class="tool-meta">
+                            <div class="tool-price">₹3,000<span class="tool-unit">/day</span></div>
+                            <div class="tool-availability unavailable">Currently Unavailable</div>
+                        </div>
+                        <div class="tool-rating">★★★★★ <span>(4.7)</span></div>
+                        <div class="tool-actions">
+                            <div class="date-picker">
+                                <label for="start-date-5">Start Date:</label>
+                                <input type="date" id="start-date-5" min="" disabled>
+                                <label for="end-date-5">End Date:</label>
+                                <input type="date" id="end-date-5" min="" disabled>
+                            </div>
+                            <button class="rent-btn unavailable" data-id="5" disabled>Currently Unavailable</button>
+                        </div>
+                    </div>
+                </div>
+                
+                
+              
+                
+                <!-- Tool 6 -->
+                <div class="tool-card">
+                    <div class="tool-image">
+                        <img src="https://assets.tractorjunction.com/tractor-junction/assets/images/images/implementTractor/shakti-165-di-power-plus-67-1673693073.webp" alt="Power Tiller">
+                    </div>
+                    <div class="tool-info">
+                        <h3 class="tool-name">Power Tiller</h3>
+                        <p class="tool-description">Effortlessly cultivate and prepare your soil for planting with our versatile power tiller.</p>
+                        <div class="tool-meta">
+                            <div class="tool-price">₹1,500<span class="tool-unit">/day</span></div>
+                            <div class="tool-availability">Available</div>
+                        </div>
+                        <div class="tool-rating">★★★★★ <span>(5.0)</span></div>
+                        <div class="tool-actions">
+                            <div class="date-picker">
+                                <label for="start-date-8">Start Date:</label>
+                                <input type="date" id="start-date-8" min="">
+                                <label for="end-date-8">End Date:</label>
+                                <input type="date" id="end-date-8" min="">
+                            </div>
+                            <button class="rent-btn" data-id="8">Rent Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+          
+        
+       
+          
+      
+    
+    <div class="overlay" id="overlay"></div>
+    
+    <div class="cart-container" id="cart-container">
+        <div class="cart-header">
+            <h3>Your Rental Cart</h3>
+            <button class="close-cart" id="close-cart">×</button>
+        </div>
+        
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be added here dynamically -->
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-amount">₹0.00</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About Seedify</h3>
+                <p>Seedify is a platform connecting farmers with resources, tools, and markets. We aim to empower farmers and promote sustainable agriculture.</p>
+            
+            </div>
+            
+         
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📍ullas nagar,shamsan, india </p>
+                <p>📞 +91 98765 43210</p>
+                <p>✉️ seedify12345@gmail.com</p>
+            </div>
+        </div>
+        
+       
+    <script>
+        // Set minimum date to today for all date inputs
+        const today = new Date().toISOString().split('T')[0];
+        document.querySelectorAll('input[type="date"]').forEach(dateInput => {
+            dateInput.setAttribute('min', today);
+        });
+        
+        // Cart functionality
+        const cartIcon = document.getElementById('cart-icon');
+        const cartContainer = document.getElementById('cart-container');
+        const closeCart = document.getElementById('close-cart');
+        const overlay = document.getElementById('overlay');
+        const cartItems = document.getElementById('cart-items');
+        const cartCount = document.querySelector('.cart-count');
+        const cartTotalAmount = document.getElementById('cart-total-amount');
+        const rentButtons = document.querySelectorAll('.rent-btn:not(.unavailable)');
+        
+        let cart = [];
+        
+        // Open cart
+        cartIcon.addEventListener('click', () => {
+            cartContainer.classList.add('active');
+            overlay.classList.add('active');
+        });
+        
+        // Close cart
+        closeCart.addEventListener('click', () => {
+            cartContainer.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        
+        overlay.addEventListener('click', () => {
+            cartContainer.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        
+        // Add to cart functionality
+        rentButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const toolId = button.getAttribute('data-id');
+                const toolCard = button.closest('.tool-card');
+                const toolName = toolCard.querySelector('.tool-name').textContent;
+                const toolPrice = parseFloat(toolCard.querySelector('.tool-price').textContent.replace('₹', ''));
+                const toolImage = toolCard.querySelector('.tool-image img').src;
+                const startDate = toolCard.querySelector(`#start-date-${toolId}`).value;
+                const endDate = toolCard.querySelector(`#end-date-${toolId}`).value;
+                
+                // Validate dates
+                if (!startDate || !endDate) {
+                    alert('Please select both start and end dates.');
+                    return;
+                }
+                
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+                
+                if (end < start) {
+                    alert('End date cannot be before start date.');
+                    return;
+                }
+                
+                // Calculate number of days
+                const diffTime = Math.abs(end - start);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; // Include both start and end days
+                
+                // Calculate total price
+                const totalPrice = toolPrice * diffDays;
+                
+                // Check if tool already in cart
+                const existingItemIndex = cart.findIndex(item => item.id === toolId);
+                
+                if (existingItemIndex !== -1) {
+                    // Update dates if tool already in cart
+                    cart[existingItemIndex].startDate = startDate;
+                    cart[existingItemIndex].endDate = endDate;
+                    cart[existingItemIndex].days = diffDays;
+                    cart[existingItemIndex].totalPrice = totalPrice;
+                } else {
+                    // Add new item to cart
+                    cart.push({
+                        id: toolId,
+                        name: toolName,
+                        price: toolPrice,
+                        image: toolImage,
+                        startDate: startDate,
+                        endDate: endDate,
+                        days: diffDays,
+                        totalPrice: totalPrice
+                    });
+                }
+                
+                updateCart();
+                
+                // Show cart after adding item
+                cartContainer.classList.add('active');
+                overlay.classList.add('active');
+            });
+        });
+        
+        // Update cart UI
+        function updateCart() {
+            // Clear cart items
+            cartItems.innerHTML = '';
+            
+            // Update cart count
+            cartCount.textContent = cart.length;
+            
+            // Update cart total
+            const totalAmount = cart.reduce((total, item) => total + item.totalPrice, 0);
+            cartTotalAmount.textContent = `₹${totalAmount.toFixed(2)}`;
+            
+            // Add items to cart
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; padding: 2rem;">Your cart is empty</p>';
+                return;
+            }
+            
+            cart.forEach((item, index) => {
+                const cartItem = document.createElement('div');
+                cartItem.classList.add('cart-item');
+                
+                cartItem.innerHTML = `
+                    <div class="cart-item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-details">
+                        <h4 class="cart-item-name">${item.name}</h4>
+                        <p class="cart-item-price">₹${item.price} × ${item.days} days = ₹${item.totalPrice.toFixed(2)}</p>
+                        <p class="cart-item-dates">From: ${formatDate(item.startDate)} To: ${formatDate(item.endDate)}</p>
+                        <button class="remove-item" data-index="${index}">Remove</button>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItem);
+            });
+            
+            // Add event listeners for remove buttons
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', () => {
+                    const index = button.getAttribute('data-index');
+                    cart.splice(index, 1);
+                    updateCart();
+                });
+            });
+        }
+        
+        // Format date for display
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+        
+        // FAQ functionality
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                // Toggle active class on question
+                question.classList.toggle('active');
+                
+                // Toggle active class on answer
+                const answer = question.nextElementSibling;
+                answer.classList.toggle('active');
+            });
+        });
+        
+        // Checkout button
+        document.querySelector('.checkout-btn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Your cart is empty. Please add tools before checkout.');
+                return;
+            }
+            
+            alert('Proceeding to checkout. This would redirect to a payment page in a real application.');
+        });
+    </script>
+</body>
+</html>
