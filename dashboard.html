@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- ... existing code ... -->
+
+<script>
+    // Data structure to store items
+    let items = {
+        crops: [
+            { id: 1, name: 'Organic Wheat', quantity: '100', unit: 'kg', price: '2000' },
+            { id: 2, name: 'Fresh Tomatoes', quantity: '50', unit: 'kg', price: '40' }
+        ],
+        equipment: [
+            { id: 1, name: 'Tractor', duration: '5', unit: 'days', budget: '2000' },
+            { id: 2, name: 'Harvester', duration: '3', unit: 'days', budget: '3000' }
+        ]
+    };
+
+    // Function to render items
+    function renderItems() {
+        // Render crops
+        const cropsList = document.querySelector('.dashboard-section:first-child .item-list');
+        cropsList.innerHTML = items.crops.map(crop => `
+            <div class="item-card" data-id="${crop.id}">
+                <div class="item-info">
+                    <h3>${crop.name}</h3>
+                    <p>Quantity: ${crop.quantity} ${crop.unit} | Price: ₹${crop.price}/${crop.unit}</p>
+                </div>
+                <div class="item-actions">
+                    <button class="btn-edit" onclick="editItem('crops', ${crop.id})">Edit</button>
+                    <button class="btn-delete" onclick="deleteItem('crops', ${crop.id})">Delete</button>
+                </div>
+            </div>
+        `).join('');
+
+        // Render equipment
+        const equipmentList = document.querySelector('.dashboard-section:last-child .item-list');
+        equipmentList.innerHTML = items.equipment.map(equip => `
+            <div class="item-card" data-id="${equip.id}">
+                <div class="item-info">
+                    <h3>${equip.name}</h3>
+                    <p>Duration: ${equip.duration} ${equip.unit} | Budget: ₹${equip.budget}/day</p>
+                </div>
+                <div class="item-actions">
+                    <button class="btn-edit" onclick="editItem('equipment', ${equip.id})">Edit</button>
+                    <button class="btn-delete" onclick="deleteItem('equipment', ${equip.id})">Delete</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Function to add new item
+    function addItem(type) {
+        const isCrop = type === 'crops';
+        const newItem = isCrop ? {
+            name: prompt('Enter crop name:'),
+            quantity: prompt('Enter quantity:'),
+            unit: prompt('Enter unit (kg, tons, etc):'),
+            price: prompt('Enter price per unit:')
+        } : {
+            name: prompt('Enter equipment name:'),
+            duration: prompt('Enter duration needed:'),
+            unit: prompt('Enter unit (days, weeks, etc):'),
+            budget: prompt('Enter budget per day:')
+        };
+
+        if (newItem.name) {
+            newItem.id = items[type].length + 1;
+            items[type].push(newItem);
+            renderItems();
+        }
+    }
+
+    // Function to edit item
+    function editItem(type, id) {
+        const item = items[type].find(item => item.id === id);
+        if (!item) return;
+
+        const isCrop = type === 'crops';
+        const updatedItem = isCrop ? {
+            ...item,
+            name: prompt('Enter crop name:', item.name),
+            quantity: prompt('Enter quantity:', item.quantity),
+            unit: prompt('Enter unit (kg, tons, etc):', item.unit),
+            price: prompt('Enter price per unit:', item.price)
+        } : {
+            ...item,
+            name: prompt('Enter equipment name:', item.name),
+            duration: prompt('Enter duration needed:', item.duration),
+            unit: prompt('Enter unit (days, weeks, etc):', item.unit),
+            budget: prompt('Enter budget per day:', item.budget)
+        };
+
+        if (updatedItem.name) {
+            items[type] = items[type].map(item => 
+                item.id === id ? updatedItem : item
+            );
+            renderItems();
+        }
+    }
+
+    // Function to delete item
+    function deleteItem(type, id) {
+        if (confirm('Are you sure you want to delete this item?')) {
+            items[type] = items[type].filter(item => item.id !== id);
+            renderItems();
+        }
+    }
+
+    // Add click handlers for the Add buttons
+    document.querySelector('.dashboard-section:first-child .btn').onclick = () => addItem('crops');
+    document.querySelector('.dashboard-section:last-child .btn').onclick = () => addItem('equipment');
+
+    // Initial render
+    renderItems();
+</script>
+</body>
+</html>
